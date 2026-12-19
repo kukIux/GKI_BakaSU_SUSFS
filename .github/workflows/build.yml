@@ -937,11 +937,6 @@ jobs:
           else
             echo "stat.c fix not needed, skipping"
           fi
-      - name: 应用 Lineage Hide 补丁
-        if: ${{ inputs.clean_build != true && inputs.disable_bakasu != true && inputs.enable_susfs && !(inputs.android_version == 'android17' && inputs.kernel_version == '6.18') }}
-        working-directory: ${{ env.KERNEL_ROOT }}
-        run: |
-          bash "$GITHUB_WORKSPACE/scripts/add_sus_lineage_hide.sh" "$KERNEL_ROOT/common"
       - name: 克隆 Droidspaces 补丁仓库
         if: inputs.clean_build != true && inputs.droidspaces != 'off'
         run: |
